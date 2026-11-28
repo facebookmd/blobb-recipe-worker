@@ -3945,6 +3945,29 @@ def _is_package_label(label: str) -> bool:
     return bool(PACKAGE_LABEL_RE.search(label))
 
 
+_PACKED_RE = re.compile(r"(?<!un)\bpacked\b", re.IGNORECASE)
+_UNPACKED_RE = re.compile(r"\bunpacked\b", re.IGNORECASE)
+_LOOSE_LINE_RE = re.compile(r"\b(?:unpacked|loosely packed|loose)\b", re.IGNORECASE)
+
+
+def _packed_portions(portions: list[dict], ingredient: str) -> list[dict]:
+    """A food measured both packed and unpacked (SR brown sugar: 1 tsp
+    packed 4.6 g, unpacked 3 g) counts packed unless the line says
+    unpacked or loosely packed. Recipes pack brown sugar (America's Test
+    Kitchen, King Arthur's 213 g cup), and FNDDS's "1 cup, NFS" brown sugar
+    is the packed 220 g; the unpacked spoon counted a third less
+    (Arianna, 28 Nov 2026)."""
+    labels = [p.get("label") or "" for p in portions]
+    if not (any(_PACKED_RE.search(l) for l in labels)
+            and any(_UNPACKED_RE.search(l) for l in labels)):
+        return portions
+    want_loose = bool(_LOOSE_LINE_RE.search(ingredient or ""))
+    keep = [p for p in portions
+            if not (_PACKED_RE.search(p.get("label") or "") if want_loose
+                    else _UNPACKED_RE.search(p.get("label") or ""))]
+    return keep or portions
+
+
 def pick_best_portion(food, unit, gram_target, qty=1.0, ingredient="", 
                       boost_rules=None):
     portions = food.get("portions", [])
@@ -4035,6 +4058,7 @@ def pick_best_portion(food, unit, gram_target, qty=1.0, ingredient="",
     # (27 Oct 2026). Unless the line counts packages ("1 can").
     if keywords and not CONTAINER_LABEL_RE.search(unit) and unit.lower() not in PACKET_UNITS:
         portions = [p for p in portions if not _is_package_label(p.get("label") or "")] or portions
+    portions = _packed_portions(portions, ingredient)
     if keywords:
         # For slice ingredients (e.g. bread), apply size preference:
         # default to "medium or regular" unless ingredient specifies thick/large/thin/small.

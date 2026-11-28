@@ -90,7 +90,7 @@
    "status": "ok",
    "url": "https://www.jocooks.com/wprm_print/chicken-yakitori",
    "basis": "Jo Cooks: the same batch as ours (1 1/2 lb skinless thighs, 1/2 cup soy sauce, 1/4 cup each mirin and sake, brown sugar), 290 a serving for 4; ours threads it on 8 skewers, so 145. Holds for its own amounts (~295)",
-   "note": "Rechecked 25 Nov 2026. Ours has 3 tbsp brown sugar to its 2; under the 30 kcal floor. Mirin is Kikkoman Aji-Mirin (233 kcal/100 g) since 28 Nov 2026, not a 150 kcal brand: 172 -> 178, which takes it past the 30 kcal floor (+33). The gap is the sauce: 3 tbsp brown sugar to Jo Cooks' 2."
+   "note": "Rechecked 25 Nov 2026. Ours has 3 tbsp brown sugar to its 2; under the 30 kcal floor. Mirin is Kikkoman Aji-Mirin (233 kcal/100 g) since 28 Nov 2026, not a 150 kcal brand: 172 -> 178, which takes it past the 30 kcal floor (+33). The gap is the sauce: 3 tbsp brown sugar to Jo Cooks' 2. Brown sugar counts packed since 28 Nov 2026 (4.6 g a tsp, 220 g a cup, as FNDDS; was unpacked, 3 g). 178 -> 185."
   },
   "okonomiyaki_": {
    "kcal": 483,
@@ -412,7 +412,7 @@
    "status": "ok",
    "url": "https://www.recipesbynora.com/how-to-make-brown-sugar-syrup-arnibal/",
    "basis": "211 per 1/3 cup (2 cups from 1.5 cups sugar, 6 servings), scaled to our 2 tbsp",
-   "note": "Brown sugar is counted as an unpacked cup; a packed cup is about half as heavy again. Under 30 kcal off, so not flagged."
+   "note": "Brown sugar is counted as an unpacked cup; a packed cup is about half as heavy again. Under 30 kcal off, so not flagged. Brown sugar counts packed since 28 Nov 2026 (4.6 g a tsp, 220 g a cup, as FNDDS; was unpacked, 3 g). 55 -> 84 (+6%), so the packed cup is the one its figure uses."
   },
   "pork_sinigang": {
    "kcal": 490,
@@ -849,11 +849,11 @@
    "note": null
   },
   "taho_": {
-   "kcal": 440,
+   "kcal": 511,
    "status": "recipe_match",
    "url": "https://panlasangpinoy.com/filipino-street-food-homemade-taho-recipe/",
-   "basis": "Panlasang Pinoy's own amounts: 22 oz silken tofu, 3/4 cup sago, 3/4 cup brown sugar for 3 (~440); it prints 605",
-   "note": "Reference corrected 25 Nov 2026 (the printed 605 is above its own ingredients). Pearls 1/2 -> 3/4 cup and syrup 1 -> 1 1/2 cups for 3, Panlasang Pinoy's amounts (Arianna)."
+   "basis": "Panlasang Pinoy's own amounts: 22 oz silken tofu, 3/4 cup sago, 3/4 cup brown sugar for 3 (~511 with the brown sugar packed); it prints 605",
+   "note": "Reference corrected 25 Nov 2026 (the printed 605 is above its own ingredients). Pearls 1/2 -> 3/4 cup and syrup 1 -> 1 1/2 cups for 3, Panlasang Pinoy's amounts (Arianna). Brown sugar counts packed since 28 Nov 2026 (4.6 g a tsp, 220 g a cup, as FNDDS; was unpacked, 3 g). Panlasang Pinoy's 3/4 cup packed is 165 g, not 109: 440 -> 511 (its printed 605 is still above its amounts). Ours 469 -> 586: our 1 1/2 cups syrup is about 1 1/8 cups of sugar to its 3/4 cup (1 cup syrup would match)."
   },
   "maja_blanca": {
    "kcal": 574,
@@ -867,7 +867,7 @@
    "status": "ok",
    "url": "https://www.foxyfolksy.com/kutsinta/",
    "basis": "per small piece (16)",
-   "note": null
+   "note": "Brown sugar counts packed since 28 Nov 2026 (4.6 g a tsp, 220 g a cup, as FNDDS; was unpacked, 3 g). 37 -> 46 (+2%): Foxy Folksy's 1/2 cup brown sugar counts as packed in its own figure."
   },
   "ginataang_bilo_bilo": {
    "kcal": 600,
@@ -888,7 +888,7 @@
    "status": "ok",
    "url": "https://panlasangpinoy.com/wprm_print/sago-at-gulaman-recipe",
    "basis": "6 servings",
-   "note": "Pearls 2/3 -> 1 cup and syrup 1 1/4 -> 1 3/4 cups for 6 since 25 Nov 2026 (Arianna), near Panlasang Pinoy (1 cup pearls, 1 cup brown sugar)."
+   "note": "Pearls 2/3 -> 1 cup and syrup 1 1/4 -> 1 3/4 cups for 6 since 25 Nov 2026 (Arianna), near Panlasang Pinoy (1 cup pearls, 1 cup brown sugar). Brown sugar counts packed since 28 Nov 2026 (4.6 g a tsp, 220 g a cup, as FNDDS; was unpacked, 3 g). 246 -> 315: our 1 3/4 cups syrup is about 1 1/3 cups of packed sugar to Panlasang Pinoy's 1 cup (1 1/3 cups syrup would match)."
   },
   "calamansi_juice": {
    "kcal": 128,
@@ -1406,7 +1406,7 @@
    "status": "ok",
    "url": "https://natashaskitchen.com/meatloaf-recipe/",
    "basis": "338 per serving of 8",
-   "note": null
+   "note": "Brown sugar counts packed since 28 Nov 2026 (4.6 g a tsp, 220 g a cup, as FNDDS; was unpacked, 3 g). 380 -> 387 (+15%): Natasha's printed 338 fits 85/15 beef, ours is 80/20 (about +43)."
   },
   "southern_fried_chicken": {
    "kcal": null,
@@ -1507,11 +1507,11 @@
    "note": "Ribeye 1.5 -> 1 lb since 25 Nov 2026 (Arianna), Natasha's: 1,007 -> 869."
   },
   "sloppy_joes": {
-   "kcal": 380,
+   "kcal": 387,
    "status": "recipe_match",
    "url": "https://www.tasteofhome.com/recipes/sloppy-joes-sandwiches/",
    "basis": "Taste of Home's own amounts (1 lb ground beef, drained, 1 cup ketchup, 2 tbsp brown sugar, 4 buns) with our rows: ~440 a sandwich for 4, matching its printed 439; with our 1 lb for 5 sandwiches, ~380",
-   "note": "Checked 27 Nov 2026. The printed 439 already leaves the drained fat out: its 16 g fat and 27 g protein fit 1/4 lb of drained cooked beef. Cooked beef with no drippings since 27 Nov 2026 (Taste of Home and Spend With Pennies drain): ours 429 -> 363, -4% against ~380. Ours also swaps half the ketchup for tomato sauce."
+   "note": "Checked 27 Nov 2026. The printed 439 already leaves the drained fat out: its 16 g fat and 27 g protein fit 1/4 lb of drained cooked beef. Cooked beef with no drippings since 27 Nov 2026 (Taste of Home and Spend With Pennies drain): ours 429 -> 363, -4% against ~380. Ours also swaps half the ketchup for tomato sauce. Brown sugar counts packed since 28 Nov 2026 (4.6 g a tsp, 220 g a cup, as FNDDS; was unpacked, 3 g). Taste of Home's 2 tbsp for our 5 servings recomputed packed: 380 -> 387."
   },
   "tuna_salad_sandwich": {
    "kcal": 410,

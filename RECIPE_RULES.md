@@ -92,6 +92,7 @@ Format: `qty unit ingredient` (`1 cup glutinous rice flour`, `3 tbsp soy sauce`,
 Write amounts the way a home cook would read them. **Never grams**: a user reading "37.5 g onion" can't picture it, and the sources rarely say it.
 
 * **Cups, tbsp, tsp** for liquids, grains, cooked starches, flours, sugars, sauces, pastes, and chopped, sliced or grated produce (`1/2 cup chopped onion`, `2 tbsp sugar`).
+  * Brown sugar is packed, as recipes and FNDDS count it (4.6 g a tsp, 220 g a cup): write plain `brown sugar`; `unpacked brown sugar` only when a source says loosely packed (Arianna, 28 Nov 2026).
 * **Counts** (whole, piece, clove, stalk, sheet, slice, fillet, chop, thigh, drumstick, leaf, block) for anything naturally counted, with size where it varies (`1 large onion`, `2 whole medium tomato`). Without a size the matcher assumes medium. The cut can follow the food (`2 boneless pork loin chop`, `2 bread slice`); it is still the unit.
 * **Leafy greens sold by the bunch** by the bunch (`1 bunch spinach`), not oz or cups, when the database food has a `bunch` portion (raw spinach's is 340 g; in cups it read as "11 cups"). Without one, use the usual units.
 * **Meat** by count or by the cup first, a weight only when the food has neither (Arianna, 25 Nov 2026: users can't estimate a weight). What a line shows is what it is: the food's name, unit and calories come from one USDA row.
