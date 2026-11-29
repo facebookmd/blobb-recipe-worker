@@ -188,7 +188,7 @@
    "status": "serving_differs",
    "url": "https://ryukoch.com/en/recipes/salmon-onigiri",
    "basis": "1 serving (not stated how many onigiri)",
-   "note": "Rice per ball: 105 g (½ cup+) per onigiri; reference serving size unknown."
+   "note": "Rice per ball: 105 g (½ cup+) per onigiri; reference serving size unknown. Salmon fillet is Wegmans' plain Atlantic salmon since 29 Nov 2026 (alias): 190 -> 200."
   },
   "umeboshi_onigiri": {
    "kcal": 166,
@@ -216,7 +216,7 @@
    "status": "not_comparable",
    "url": "https://pinchandswirl.com/salmon-nigiri/",
    "basis": "per piece",
-   "note": "Rice per piece follows the settled 15 g rule (21 Oct); Pinch and Swirl's 87 implies more rice and fish. Not a fault."
+   "note": "Rice per piece follows the settled 15 g rule (21 Oct); Pinch and Swirl's 87 implies more rice and fish. Not a fault. Salmon fillet is Wegmans' plain Atlantic salmon since 29 Nov 2026 (alias): 57 -> 64."
   },
   "inari_sushi": {
    "kcal": 180,
@@ -1469,7 +1469,7 @@
    "status": "ok",
    "url": "https://www.wellplated.com/garlic-salmon/",
    "basis": "457 per 6 oz fillet",
-   "note": null
+   "note": "Counted since 29 Nov 2026: 4 salmon fillets, Wegmans' plain Atlantic salmon (alias, 170 g raw a fillet, 224 kcal/100 g), as every source's 6 oz fillets; was 1.5 lb of FNDDS raw salmon (188 kcal/100 g). 402 -> 462."
   },
   "cheeseburger_": {
    "kcal": 657,
@@ -1518,7 +1518,7 @@
    "status": "ok",
    "url": "https://www.bettycrocker.com/recipes/tuna-salad-sandwiches/1516cf19-d7c2-44ea-8698-5e9f3c5aed4d",
    "basis": "410 per sandwich",
-   "note": null
+   "note": "Counted since 29 Nov 2026: 2 cans light tuna in water, drained (107 g each), as Betty Crocker's and Spend with Pennies' 2 cans; was 12 oz. 417 -> 402."
   },
   "cobb_salad": {
    "kcal": null,

@@ -435,7 +435,7 @@ Baked Salmon
 ID: baked_salmon
 AKA: Lemon garlic salmon", "Garlic butter baked salmon", "Oven baked salmon
 Servings: 4
-1.5 lb salmon fillet
+4 salmon fillet
 3 tbsp butter
 3 clove garlic
 1.5 tbsp lemon juice
@@ -554,7 +554,7 @@ Tuna Salad Sandwich
 ID: tuna_salad_sandwich
 AKA: Tuna sandwich", "Tuna salad
 Servings: 4
-12 oz canned tuna
+2 can light tuna in water
 1/2 cup mayonnaise
 1/2 cup chopped celery
 1/4 cup chopped onion

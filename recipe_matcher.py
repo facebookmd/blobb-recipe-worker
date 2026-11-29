@@ -862,6 +862,10 @@ def _alias_match(ingredient: str, size_hint: str, unit: str) -> tuple[dict, dict
     """
     aliases = _food_aliases()
     row = aliases.get(tref.template_key(f"{size_hint} {ingredient}")) if size_hint else None
+    # A fish counted by the fillet ("4 salmon fillet" parses as 4 fillet of
+    # salmon) is the "<fish> fillet" alias's food first (29 Nov 2026).
+    if row is None and unit.strip().lower() in ("fillet", "fillets"):
+        row = aliases.get(tref.template_key(f"{ingredient} fillet"))
     row = row or aliases.get(tref.template_key(ingredient))
     if row is None:
         return None
@@ -4151,6 +4155,24 @@ def pick_best_portion(food, unit, gram_target, qty=1.0, ingredient="",
                 p = dict(p)
                 p["_cube_match"] = True
                 return p
+    # A can of a drained food is its drained solids, not the can's whole
+    # contents with the liquid (29 Nov 2026): Foundation's light tuna in
+    # water lists "drained solids" 107 g and "total can contents" 142 g.
+    if unit.lower() in ("can", "cans") and "drained" in (food.get("display_name") or "").lower():
+        # SR's own "can" on a drained row is the standard can, drained (light
+        # tuna in oil: "can" 171 g); a can with its size named, "can (12.5
+        # oz), drained", is a bigger one and comes after it.
+        def label(p):
+            return re.sub(r"^\s*[\d.]+\s+", "", (p.get("label") or "").lower()).strip()
+        sized = lambda p: re.search(r"\(\s*[\d.]+\s*oz", label(p))
+        ranked = ([p for p in portions if "drained" in label(p) and not sized(p)]
+                  + [p for p in portions if re.fullmatch(r"cans?(\s*\(.*\))?", label(p)) and not sized(p)]
+                  + [p for p in portions if "drained" in label(p)])
+        drained = next((p for p in ranked if p.get("gram_weight")), None)
+        if drained is not None:
+            return drained
+        portions = [p for p in portions
+                    if not re.search(r"total (can )?contents|with liquid", label(p))] or portions
     if "fillet" in ingredient.lower() and _is_fish_or_seafood_name(food.get("display_name", "")):
         for p in portions:
             if "fillet" in p["label"].lower():
