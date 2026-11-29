@@ -1291,10 +1291,11 @@ Mango Float
 ID: mango_float
 AKA: Mango graham cake", "Mango graham float", "Mango icebox cake
 Servings: 10
-4.5 whole mango
-3 cup heavy cream
-3/4 cup sweetened condensed milk
-1 tsp vanilla extract
+5 whole mango
+4 cup heavy cream
+1 1/4 cup sweetened condensed milk
+2 tsp vanilla extract
+1/2 tsp salt
 21 graham cracker
 SOURCE: https://tasty.co/recipe/mango-float, https://iankewks.com/classic-mango-float, https://tastingtable.com/1805972/no-bake-filipino-mango-float-recipe
 

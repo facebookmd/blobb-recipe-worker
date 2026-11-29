@@ -846,7 +846,7 @@
    "status": "recipe_match",
    "url": "https://tasty.co/recipe/mango-float",
    "basis": "Tasty's own amounts (5 mangoes, 4 cups cream, 14 oz condensed milk, 21 crackers) through our rows: 869 for its 8, 695 at our 10",
-   "note": "Swapped 29 Nov 2026: its printed 485 is far under its own amounts. Ours is less cream (3 cups) and condensed milk (3/4 cup) and 4.5 mangoes, so lower: amounts, Arianna's call."
+   "note": "Swapped 29 Nov 2026: its printed 485 is far under its own amounts. Tasty's amounts since 29 Nov 2026 (Arianna): 5 mangoes, 4 cups cream, 1 1/4 cups condensed milk (its 14 oz can), 2 tsp vanilla, 1/2 tsp salt (was 4.5, 3 cups, 3/4 cup, 1 tsp, none): 548 -> 690, still cut into 10."
   },
   "taho_": {
    "kcal": 511,
