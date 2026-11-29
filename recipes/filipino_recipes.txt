@@ -140,7 +140,7 @@ Shrimp Sinigang
 ID: shrimp_sinigang
 AKA: Sinigang na hipon", "Shrimp sinigang sa sampalok
 Servings: 4
-1 lb head-on shrimp
+12 large shrimp
 6 cup water
 1 medium onion
 2 medium tomato
@@ -939,7 +939,7 @@ Servings: 10
 3 tbsp vegetable oil
 1 medium onion
 2 clove garlic
-4 oz shrimp
+10 small shrimp
 10 oz firm tofu
 1 cup diced carrot
 1.5 cup diced sweet potato
@@ -1006,7 +1006,7 @@ Servings: 6
 5 clove garlic
 1 medium onion
 1.75 cup stewed skinless chicken thigh
-8 oz shrimp
+13 large shrimp
 2 stalk celery
 3/4 cup julienned carrot
 2 cup cut green beans
@@ -1028,7 +1028,7 @@ AKA: Canton", "Pancit canton guisado", "Filipino stir-fried egg noodles
 Servings: 6
 2 tbsp vegetable oil
 0.625 cup cooked pork belly
-4 oz shrimp
+6 large shrimp
 3 clove garlic
 1 small onion
 1 medium carrot
@@ -1061,7 +1061,7 @@ Servings: 6
 2 tsp fish sauce
 --Toppings
 1.25 cup cooked ground pork
-7 oz shrimp
+11 large shrimp
 1.5 oz smoked fish
 3/4 cup crushed pork rinds
 3 large hard-boiled egg
@@ -1134,7 +1134,7 @@ Servings: 9
 1/4 cup cornstarch
 1.5 tbsp fish sauce
 --Toppings
-10 oz shrimp
+16 large shrimp
 8 oz squid
 2.5 oz smoked fish
 1 cup crushed pork rinds

@@ -775,7 +775,7 @@ ID: shrimp_scampi
 AKA: Shrimp scampi linguine", "Linguine with shrimp scampi", "Garlic butter shrimp pasta
 Servings: 4
 8 cup cooked linguine
-1 lb large shrimp
+26 large shrimp
 4 tbsp butter
 2 tbsp olive oil
 4 clove garlic

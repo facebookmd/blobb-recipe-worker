@@ -426,7 +426,7 @@
    "status": "recipe_match",
    "url": "https://panlasangpinoy.com/wprm_print/sinigang-na-hipon-recipe-2",
    "basis": "Panlasang Pinoy's own amounts for 4 with 1 lb head-on shrimp at 46% meat: ~145; it prints 212, counting all 1 lb as meat (27 g protein)",
-   "note": "Reference corrected 25 Nov 2026 (Arianna). Head-on shrimp counted at 46% meat (USDA AH-102)."
+   "note": "Reference corrected 25 Nov 2026 (Arianna). Head-on shrimp counted at 46% meat (USDA AH-102). Counted since 29 Nov 2026: 12 large shrimp (1 lb head-on at 46% meat), as eaten. 127 -> 123."
   },
   "milkfish_sinigang": {
    "kcal": 249,
@@ -720,7 +720,7 @@
    "status": "ok",
    "url": "https://panlasangpinoy.com/wprm_print/lumpiang-sariwa-with-fresh-lumpia-wrapper",
    "basis": "8 servings (~1 roll each)",
-   "note": "10 oz firm tofu added and 10 rolls (was 12) since 25 Nov 2026 (Arianna); Panlasang Pinoy's filling has tofu."
+   "note": "10 oz firm tofu added and 10 rolls (was 12) since 25 Nov 2026 (Arianna); Panlasang Pinoy's filling has tofu. Counted since 29 Nov 2026: 10 small shrimp (4 oz; Panlasang Pinoy's small shrimp). 314 -> 314."
   },
   "ginataang_kalabasa_at_sitaw": {
    "kcal": 512,
@@ -741,21 +741,21 @@
    "status": "ok",
    "url": "https://www.hawaiianelectric.com/recipes/find-a-recipe/pancit-bihon-(for-long-life-and-good-luck)",
    "basis": "mean of Hawaiian Electric 280 (8 oz bihon, 1/2 lb ground pork, no oil, 6) and Cup of Yum 497 (8 oz bihon, 3 tbsp oil, 1/2 lb pork belly, 1/2 lb shrimp, 6; https://cupofyum.com/recipes/pancit-bihon/print)",
-   "note": "Chicken thigh 8 -> 12 oz and shrimp 4 -> 8 oz since 25 Nov 2026 (Arianna)."
+   "note": "Chicken thigh 8 -> 12 oz and shrimp 4 -> 8 oz since 25 Nov 2026 (Arianna). Counted since 29 Nov 2026: 13 large shrimp (8 oz). 367 -> 364."
   },
   "pancit_canton": {
    "kcal": 310,
    "status": "ok",
    "url": "https://www.recipesbynora.com/wprm_print/pancit-canton-recipe-filipino-stir-fried-noodles",
    "basis": "Recipes by Nora 310 (8 servings: 1 lb dry noodles, 2 Chinese sausages, 8 oz shrimp); holds for its own amounts",
-   "note": "Pork belly 8 -> 4 oz since 25 Nov 2026 (Arianna); Quirino's unchecked 248 dropped."
+   "note": "Pork belly 8 -> 4 oz since 25 Nov 2026 (Arianna); Quirino's unchecked 248 dropped. Counted since 29 Nov 2026: 6 large shrimp (4 oz). 344 -> 341."
   },
   "pancit_palabok": {
    "kcal": 400,
    "status": "ok",
    "url": "https://www.hungryhuy.com/pancit-palabok/",
    "basis": "6 servings",
-   "note": "Pork belly -> 8 oz ground pork (as Hungry Huy) and oil 4 -> 2 tbsp since 25 Nov 2026 (Arianna)."
+   "note": "Pork belly -> 8 oz ground pork (as Hungry Huy) and oil 4 -> 2 tbsp since 25 Nov 2026 (Arianna). Counted since 29 Nov 2026: 11 large shrimp (7 oz). 373 -> 370."
   },
   "filipino_spaghetti": {
    "kcal": 761,
@@ -776,7 +776,7 @@
    "status": "ok",
    "url": "https://www.recipesbynora.com/pancit-malabon-recipe/",
    "basis": "Recipes by Nora: 1 lb noodles, 1 lb ground pork, 1 lb shrimp, 8 oz squid, tinapa, 2 cups chicharon for 16, 329 a serving; the same size batch as ours, which serves 9, so 585. Holds for its own amounts (~297 for 16)",
-   "note": "Rechecked 25 Nov 2026. Ours is 18% under. Nora's own amounts with our rows give about 528 for 9 (ours -9%): it has 2 cups chicharon to our 1, and its printed figure is 10% above its amounts. River Ten Kitchen's 646 for 8 adds tofu and crab fat."
+   "note": "Rechecked 25 Nov 2026. Ours is 18% under. Nora's own amounts with our rows give about 528 for 9 (ours -9%): it has 2 cups chicharon to our 1, and its printed figure is 10% above its amounts. River Ten Kitchen's 646 for 8 adds tofu and crab fat. Counted since 29 Nov 2026: 16 large shrimp (10 oz; Panlasang Pinoy tops with 10 to 12 large). 478 -> 476."
   },
   "leche_flan": {
    "kcal": 239,
@@ -1224,7 +1224,7 @@
    "status": "ok",
    "url": "https://www.allrecipes.com/recipe/229960/shrimp-scampi-with-pasta/",
    "basis": "Allrecipes: 1 lb linguine and 1 lb shrimp (as ours) with 2 tbsp butter and 2 tbsp oil, 511 a serving for 6; for 4 servings, as ours, 767. Its amounts come to about 660 for 4 with our rows",
-   "note": "Swapped 25 Nov 2026 (Arianna): Chef Dennis' 910 was 2 servings from 1/2 lb linguine, twice the butter and Romano. Linguine 6 -> 8 cups cooked since 19 Nov 2026. Pasta is USDA's plain pasta by its shape's cup since 29 Nov 2026 (was a branded dry product by the ounce): 688 -> 675."
+   "note": "Swapped 25 Nov 2026 (Arianna): Chef Dennis' 910 was 2 servings from 1/2 lb linguine, twice the butter and Romano. Linguine 6 -> 8 cups cooked since 19 Nov 2026. Pasta is USDA's plain pasta by its shape's cup since 29 Nov 2026 (was a branded dry product by the ounce): 688 -> 675. Counted since 29 Nov 2026: 26 large shrimp (1 lb), FNDDS's boiled shrimp at 13.5 kcal each against 14.9 for the raw pound: 675 -> 667, which puts it at the 13% edge (-13.0%). Amounts not moved; Ask Chef Dennis uses jumbo 16/20, Ciao Italia large."
   },
   "linguine_alle_vongole": {
    "kcal": 678,
@@ -1462,7 +1462,7 @@
    "status": "ok",
    "url": "https://www.tasteofhome.com/recipes/southern-shrimp-and-grits/",
    "basis": "699 per serving of 4",
-   "note": "8 slices bacon and 1/3 cup butter since 25 Nov 2026 (Arianna), as Taste of Home (its own amounts give ~660): 480 -> 614."
+   "note": "8 slices bacon and 1/3 cup butter since 25 Nov 2026 (Arianna), as Taste of Home (its own amounts give ~660): 480 -> 614. Counted since 29 Nov 2026: 26 large shrimp (1 lb; Taste of Home 31-40 a pound, Well Plated 25 count), boiled shrimp at 13.5 kcal each against 14.9 raw: 614 -> 606, just past the margin (-13.3%). Amounts not moved."
   },
   "baked_salmon": {
    "kcal": 457,
@@ -1539,7 +1539,7 @@
    "status": "recipe_match",
    "url": "https://www.onceuponachef.com/recipes/jambalaya.html",
    "basis": "Once Upon a Chef's own amounts for 6 (1 3/4 lb bone-in skin-on thighs, 13 oz andouille, 2 cups rice, 1 lb shrimp): ~673; it prints 785",
-   "note": "1 3/4 lb bone-in skin-on thighs, 2 cups rice and 1 lb shrimp since 25 Nov 2026 (Arianna), the reference's amounts: 449 -> 706."
+   "note": "1 3/4 lb bone-in skin-on thighs, 2 cups rice and 1 lb shrimp since 25 Nov 2026 (Arianna), the reference's amounts: 449 -> 706. Counted since 29 Nov 2026: 26 large shrimp (1 lb; Once Upon a Chef 26-30, Jo Cooks large). 706 -> 701."
   },
   "red_beans_and_rice": {
    "kcal": null,
