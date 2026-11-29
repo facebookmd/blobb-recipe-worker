@@ -52,9 +52,9 @@ SOURCE: https://www.kowalskis.com/recipes/main-dishes/meatballs, https://grantou
 Chicken Milanese
 ID: chicken_milanese
 AKA: Chicken cutlet", "Breaded chicken cutlet", "Cotoletta di pollo
-Servings: 6
+Servings: 7
 Serving size: 1 piece
-1.5 lb boneless skinless chicken breast
+3 boneless skinless chicken breast
 1 tsp salt
 1/2 tsp black pepper
 3 tbsp all-purpose flour
@@ -215,7 +215,7 @@ Chicken Piccata
 ID: chicken_piccata
 AKA: Pollo piccata", "Lemon caper chicken
 Servings: 4
-1.25 lb boneless skinless chicken breast
+2 boneless skinless chicken breast
 3/4 tsp salt
 1/4 tsp black pepper
 1/3 cup all-purpose flour
@@ -236,7 +236,7 @@ Chicken Marsala
 ID: chicken_marsala
 AKA: Pollo al marsala
 Servings: 4
-1.5 lb boneless skinless chicken breast
+3 boneless skinless chicken breast
 3/4 tsp salt
 1/4 tsp black pepper
 1/3 cup all-purpose flour

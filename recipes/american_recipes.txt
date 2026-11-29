@@ -571,7 +571,7 @@ Cobb Salad
 ID: cobb_salad
 AKA: Classic cobb salad", "Chicken cobb salad
 Servings: 4
-12 oz boneless skinless chicken breast
+2 large broiled skinless chicken breast
 1 tsp olive oil
 8 slice cooked bacon
 4 large hard-boiled egg

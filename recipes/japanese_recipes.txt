@@ -120,7 +120,7 @@ Chicken Karaage
 ID: chicken_karaage
 AKA: Japanese Fried Chicken", "Karaage
 Servings: 4
-1.5 lb boneless skin-on chicken thigh
+4 boneless skin-on chicken thigh
 2 tbsp soy sauce
 1.5 tbsp rice wine
 2 tsp grated ginger
@@ -203,7 +203,7 @@ Yakitori
 ID: yakitori_
 AKA: Grilled Chicken Skewers", "Negima
 Servings: 8
-1.5 lb boneless skinless chicken thigh
+5 large broiled skinless chicken thigh
 4 stalk green onion
 --Tare
 1/2 cup soy sauce
