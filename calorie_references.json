@@ -1182,7 +1182,7 @@
    "status": "ok",
    "url": "https://www.allrecipes.com/recipe/23834/fettuccine-alfredo-v/",
    "basis": "Allrecipes 'Fettuccine Alfredo' for 4: 10 oz fettuccine, 1/2 cup butter, 1 cup heavy cream, 2 cups parmesan, 1 egg yolk; its amounts come to about 800-950 depending on how densely the parmesan is packed",
-   "note": "Swapped 25 Nov 2026 (Arianna): Melissa's 621 was below its own amounts (about 800). Same pasta a plate as ours (2.5 oz dry); it has more butter and parmesan, ours more cream. Allrecipes' 'To Die For' (4 oz pasta a plate) prints 964."
+   "note": "Swapped 25 Nov 2026 (Arianna): Melissa's 621 was below its own amounts (about 800). Same pasta a plate as ours (2.5 oz dry); it has more butter and parmesan, ours more cream. Allrecipes' 'To Die For' (4 oz pasta a plate) prints 964. Pasta is USDA's plain pasta by its shape's cup since 29 Nov 2026 (was a branded dry product by the ounce): 805 -> 784."
   },
   "penne_alla_vodka": {
    "kcal": 595,
@@ -1217,28 +1217,28 @@
    "status": "not_comparable",
    "url": "https://www.spendwithpennies.com/baked-ziti/",
    "basis": "642 per serving of 8, with 1 lb Italian sausage",
-   "note": "Spend with Pennies and RecipeTin both add meat; without Spend with Pennies' sausage (about 165 kcal a serving) it is about 477, close to ours."
+   "note": "Spend with Pennies and RecipeTin both add meat; without Spend with Pennies' sausage (about 165 kcal a serving) it is about 477, close to ours. Pasta is USDA's plain pasta by its shape's cup since 29 Nov 2026 (was a branded dry product by the ounce): 472 -> 441 (the penne cup)."
   },
   "shrimp_scampi": {
    "kcal": 767,
    "status": "ok",
    "url": "https://www.allrecipes.com/recipe/229960/shrimp-scampi-with-pasta/",
    "basis": "Allrecipes: 1 lb linguine and 1 lb shrimp (as ours) with 2 tbsp butter and 2 tbsp oil, 511 a serving for 6; for 4 servings, as ours, 767. Its amounts come to about 660 for 4 with our rows",
-   "note": "Swapped 25 Nov 2026 (Arianna): Chef Dennis' 910 was 2 servings from 1/2 lb linguine, twice the butter and Romano. Linguine 6 -> 8 cups cooked since 19 Nov 2026."
+   "note": "Swapped 25 Nov 2026 (Arianna): Chef Dennis' 910 was 2 servings from 1/2 lb linguine, twice the butter and Romano. Linguine 6 -> 8 cups cooked since 19 Nov 2026. Pasta is USDA's plain pasta by its shape's cup since 29 Nov 2026 (was a branded dry product by the ounce): 688 -> 675."
   },
   "linguine_alle_vongole": {
-   "kcal": 663,
+   "kcal": 678,
    "status": "recipe_match",
    "url": "https://www.olivemagazine.com/recipes/fish-and-seafood/linguine-alle-vongole/",
-   "basis": "Olive's own amounts for 4 (1 kg clams in shell at ~20% meat, 450 g linguine, 5 tbsp oil, 250 ml wine), without its pangrattato topping, through our rows",
-   "note": "Swapped 29 Nov 2026: its printed 936 is above its own amounts with the pangrattato (~830). The pangrattato (3 tbsp oil, 3 slices sourdough) adds ~160; ours has none. Petite Cook (470) dropped; its page was down."
+   "basis": "Olive's own amounts for 4 (1 kg clams in shell at ~20% meat, 450 g linguine (USDA dry pasta), 5 tbsp oil, 250 ml wine), without its pangrattato topping, through our rows",
+   "note": "Swapped 29 Nov 2026: its printed 936 is above its own amounts with the pangrattato (~830). The pangrattato (3 tbsp oil, 3 slices sourdough) adds ~160; ours has none. Petite Cook (470) dropped; its page was down. Linguine is USDA's plain pasta since 29 Nov 2026 (was a branded dry LINGUINE, 357 kcal/100 g): its 450 g dry is 420 a serving, so 663 -> 678; ours 631 -> 618."
   },
   "bucatini_all_amatriciana": {
    "kcal": 781,
    "status": "ok",
    "url": "https://www.tastingtable.com/1243770/traditional-bucatini-allamatriciana-recipe/",
    "basis": "4 servings, 1 lb pasta",
-   "note": null
+   "note": "Pasta is USDA's plain pasta by its shape's cup since 29 Nov 2026 (was a branded dry product by the ounce): 723 -> 712."
   },
   "spaghetti_alla_puttanesca": {
    "kcal": 596,

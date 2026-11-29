@@ -2385,6 +2385,12 @@ def _recipe_rows(text: str):
                 return retry
         if not rows:
             return found
+    # The line's alias names its food: searched again without a state word,
+    # "uncooked spaghetti" lost its alias ("Pasta, dry, enriched") for
+    # "Spaghetti, spinach, dry", and "uncooked elbow macaroni" a product
+    # (29 Nov 2026).
+    if alias_id is not None and any(r.get("id") == alias_id for r in rows):
+        return found
     top = _top_rank(found)
     carried = _row_words(rows[0])
     missing = [w for w in words if w in RECIPE_STATE_WORDS and _canonical_token(w) not in carried]
@@ -2889,6 +2895,40 @@ def match_ingredient(ingredient, boost_rules=None, threshold=0.45,
     return result
 
 
+# A plain pasta shape is USDA's plain pasta, cooked when the line says so
+# and dry otherwise, measured by the cup of its shape (29 Nov 2026): "dry
+# spaghetti" had matched "Spaghetti, spinach, dry", and "cooked linguine" and
+# "cooked fettuccine" branded dry products, because only some shapes had
+# aliases (cooked/uncooked spaghetti, penne, elbow macaroni, bow tie pasta,
+# pasta shells). Each shape goes to the aliased shape whose
+# USDA cup it shares. A line saying anything else (spinach, whole wheat,
+# fresh, egg, gluten-free, a sauce) is another food and keeps its words.
+PASTA_SHAPE_FAMILIES = {
+    "spaghetti": ("spaghetti", "spaghettini", "linguine", "linguini", "fettuccine",
+                  "fettuccini", "fettucine", "tagliatelle", "pappardelle", "bucatini",
+                  "capellini", "angel hair"),
+    "penne": ("penne", "ziti", "rigatoni", "mostaccioli"),
+    "elbow macaroni": ("elbow macaroni", "macaroni", "elbows", "elbow"),
+    "bow tie pasta": ("bow tie pasta", "bow tie", "bowtie", "farfalle"),
+    "pasta shells": ("pasta shells", "shells", "shell pasta", "conchiglie"),
+    # Not lasagna: it's counted in sheets, and USDA's pasta has no sheet.
+}
+_PASTA_STATE_WORDS = {"cooked", "uncooked", "dry", "dried", "plain", "regular", "enriched"}
+_PASTA_FILLER_WORDS = {"pasta", "noodles", "noodle"}
+
+
+def _plain_pasta_shape(text: str, is_cooked: bool) -> str:
+    words = normalise(text).split()
+    rest = " ".join(w for w in words if w not in _PASTA_STATE_WORDS)
+    for family, shapes in PASTA_SHAPE_FAMILIES.items():
+        for shape in shapes:
+            left = re.sub(rf"\b{re.escape(shape)}\b", " ", rest)
+            if left != rest and not set(left.split()) - _PASTA_FILLER_WORDS:
+                cooked = is_cooked or "cooked" in words
+                return f"{'cooked' if cooked else 'uncooked'} {family}"
+    return text
+
+
 def _recipe_remap(ingredient: str, category: str, unit: str, is_cooked: bool) -> tuple[str, bool]:
     """
     The name a recipe line means, and whether it's cooked: plain rice is
@@ -2932,6 +2972,7 @@ def _recipe_remap(ingredient: str, category: str, unit: str, is_cooked: bool) ->
         if trigger in ingredient.lower():
             remapped = replacement
             break
+    remapped = _plain_pasta_shape(remapped, is_cooked)
     # "chili" by the cup or can is the dish; by count it's the pepper ("2
     # red chili"). It was always the pepper (23 Oct 2026); the shared search
     # alone finds the dish, white chili (27 Oct 2026).
@@ -4744,6 +4785,11 @@ def build_output_rows(recipes_path, boost_rules=None, threshold=0.45,
             # can prefer "medium piece", "large whole", etc. without the size
             # word polluting the fuzzy search match.
             ingredient_for_portion = f"{ingredient} {size_hint}".strip() if size_hint else ingredient
+            # A pasta shape takes its family's cup: ziti and rigatoni the
+            # penne cup, linguine the spaghetti cup (_plain_pasta_shape).
+            pasta_family = _plain_pasta_shape(ingredient, is_cooked)
+            if pasta_family != ingredient:
+                ingredient_for_portion = f"{pasta_family} {size_hint}".strip()
 
             if ("to taste" in unit.lower() or "to taste" in qty_raw.lower()
                     or (unit.lower() in ("tt","") and qty_raw in ("","0"))):

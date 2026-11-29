@@ -147,22 +147,25 @@ def test_without_a_word_a_usda_row_beats_a_product_lacking_as_many(shared):
 
 def test_a_state_word_a_meal_says_in_passing_is_searched_without(shared):
     results, _, searched = shared
-    results["cooked fettuccine"] = [row(1, "PASTA ALFREDO WITH CHICKEN, COOKED FETTUCCINE, PARMESAN",
-                                        branded=True, kcal=179)]
-    results["fettuccine"] = [row(2, "FETTUCCINE", branded=True, kcal=357)]
-    assert match("cooked fettuccine", "oz")["fdc_id"] == "B_2"
+    # Orzo: fettuccine is USDA's plain pasta since 29 Nov 2026
+    # (_plain_pasta_shape); a shape outside its families still searches.
+    results["cooked orzo"] = [row(1, "CHICKEN SOUP WITH COOKED ORZO, CARROTS",
+                                  branded=True, kcal=179)]
+    results["orzo"] = [row(2, "ORZO", branded=True, kcal=357)]
+    assert match("cooked orzo", "oz")["fdc_id"] == "B_2"
 
 
 def test_cooked_pasta_is_the_dry_product_by_weight(shared):
     results, _, _ = shared
-    fresh = row(1, "LINGUINE", branded=True, kcal=282)
+    fresh = row(1, "ROTINI", branded=True, kcal=282)
     fresh.update(serving_size=85, serving_size_unit="g", household_serving_full_text="1 1/4 cup")
-    dry = [row(i, "LINGUINE", branded=True, kcal=357) for i in (2, 3)]
+    dry = [row(i, "ROTINI", branded=True, kcal=357) for i in (2, 3)]
     for r in dry:
         r.update(serving_size=56, serving_size_unit="g", household_serving_full_text="2 oz")
-    results["cooked linguine"] = [row(4, "SEAFOOD LINGUINE", branded=True, kcal=121)]
-    results["linguine"] = [fresh, *dry]
-    assert match("cooked linguine", "cup")["energy_kcal"] == 357
+    # Rotini: linguine is USDA's plain pasta since 29 Nov 2026.
+    results["cooked rotini"] = [row(4, "SEAFOOD ROTINI", branded=True, kcal=121)]
+    results["rotini"] = [fresh, *dry]
+    assert match("cooked rotini", "cup")["energy_kcal"] == 357
 
 
 def test_a_recipe_meat_is_lean_and_fat(shared):
@@ -185,10 +188,11 @@ def test_fndds_from_canned_is_a_cooked_dish(shared):
 
 def test_cooked_pasta_skips_a_pasta_meal(shared):
     results, _, _ = shared
-    meal = row(1, "ZITI", branded=True, kcal=235)
-    dry = row(2, "ZITI, ENRICHED MACARONI PRODUCT", branded=True, kcal=357)
-    results["cooked ziti"] = [meal, dry]
-    assert match("cooked ziti", "cup")["energy_kcal"] == 357
+    # Gemelli: ziti is USDA's plain pasta since 29 Nov 2026.
+    meal = row(1, "GEMELLI", branded=True, kcal=235)
+    dry = row(2, "GEMELLI, ENRICHED MACARONI PRODUCT", branded=True, kcal=357)
+    results["cooked gemelli"] = [meal, dry]
+    assert match("cooked gemelli", "cup")["energy_kcal"] == 357
 
 
 def test_ear_is_a_unit():
@@ -229,7 +233,8 @@ LIVE = pytest.mark.skipif(not os.environ.get("SUPABASE_ANON_KEY"),
     ("3 oz unsweetened baking chocolate", "Unsweetened baking chocolate squares"),
     ("2 cup crushed ice", "Tap water, drinking"),
     ("2.5 cup canned kidney beans", "Kidney beans, all types, canned"),
-    ("1 cup cooked ziti", "ZITI, ENRICHED MACARONI PRODUCT"),
+    # USDA's plain pasta by the penne cup since 29 Nov 2026 (_plain_pasta_shape).
+    ("1 cup cooked ziti", "Pasta, cooked, enriched, unsalted"),
     ("2 ear sweet corn", "White sweet corn, raw"),
     ("1 cup fresh diced tomatoes", "Tomatoes, raw"),
     ("2 red chili", "Red hot chili peppers, raw"),
