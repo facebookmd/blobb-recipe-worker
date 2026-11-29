@@ -123,9 +123,20 @@ SWEET_POTATO = matcher._build_supabase_usda_food(
      "description": "Sweet potato, raw, unprepared",
      "display_name": "Sweet potato, raw", "calories_100g": 86},
     0, {9: [{"label": "medium", "grams": 130.0, "sequence_number": 1}]})
+TOFU = matcher._build_supabase_usda_food(
+    {"id": 10, "fdc_id": 2000005, "source_set": "sr_legacy",
+     "description": "Tofu, firm, raw", "display_name": "Firm tofu, raw",
+     "calories_100g": 144},
+    0, {10: [{"label": "oz", "grams": 28.35, "sequence_number": 1}]})
+JACKFRUIT = matcher._build_supabase_usda_food(
+    {"id": 11, "fdc_id": 174687, "source_set": "sr_legacy",
+     "description": "Jackfruit, raw", "display_name": "Jackfruit, raw",
+     "calories_100g": 95},
+    0, {11: [{"label": "cup, sliced", "grams": 165.0, "sequence_number": 1}]})
 # "sweet potato" before "potato": the first key in the line wins.
 FOODS = {"sweet potato": SWEET_POTATO, "chicken": CHICKEN, "starch": STARCH, "oil": OIL, "potato": POTATO,
          "eggplant": EGGPLANT, "wrapper": WRAPPER, "pork": PORK, "tilapia": TILAPIA,
+         "tofu": TOFU, "jackfruit": JACKFRUIT,
          # Coatings only: their calories don't matter to the oil.
          "flour": STARCH, "buttermilk": STARCH}
 
@@ -444,3 +455,30 @@ def test_deep_fried_fish_stays_unbreaded(tmp_path, monkeypatch):
     oil = oil_row(rows)
     assert oil["fry_type"] == "unbreaded"
     assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(116 * 0.05, rel=0.01)
+
+
+def test_a_fatty_cut_beside_lean_food_adds_no_oil(tmp_path, monkeypatch):
+    rows = rows_for(tmp_path, monkeypatch, [
+        "Tokwa't baboy", "Servings: 2",
+        "8 oz pork belly",
+        "10 oz firm tofu",
+        "oil for frying",
+    ])
+    oil = oil_row(rows)
+    fried = [r for r in rows if r.get("fried")]
+    # The belly loses fat; the oil is 5% of the tofu alone.
+    assert oil["fry_type"] == "unbreaded"
+    assert [r["component_label"] for r in fried] == ["firm tofu"]
+    grams = fried[0]["portion_amt"] * fried[0]["unit_grams"]
+    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(grams * 0.05, rel=0.01)
+
+
+def test_jackfruit_fries_in_the_roll(tmp_path, monkeypatch):
+    rows = rows_for(tmp_path, monkeypatch, [
+        "Turon", "Servings: 2",
+        "1 cup sliced jackfruit",
+        "4 spring roll wrapper",
+        "oil for frying",
+    ])
+    fried = {r["component_label"] for r in rows if r.get("fried")}
+    assert fried == {"jackfruit", "spring roll wrapper"}

@@ -208,6 +208,8 @@ For anything cooked in a liquid or fat that is mostly discarded, list only what 
 | Deep-fried, wet-battered (tempura, kwek-kwek) | 15% |
 <!-- fry_types:end -->
 
+Write deep-fried oil as `vegetable oil for frying` under `--Absorbed oil`, with no amount (`for pan-frying` for pan-fried fish): the matcher works out the amount from the rates below and saves the fry type, so the app's editor shows it and recomputes the oil when the food changes. Since 29 Nov 2026 (Arianna); hand-worked tbsp lines carry no fry type. The one exception is arancini, whose fried rice ball is listed as raw rice, so it keeps a hand amount (1 cup for 16).
+
 Sautés, stir-fries, stews and braises: list **all** the oil — it stays in the dish.
 
 Coated skin-on chicken (karaage, Southern fried chicken) keeps **no** frying oil: list no `--Absorbed oil` section. MEXT 2020 Table 13 weighed skin-on thigh karaage at −0.7 g fat per 100 g raw, coating included (the skin's rendered fat outweighs what the coating takes up); skinless thigh gained 4.3 g, which is the dusted meat rate (skinless meat and poultry, dusted or dredged; tofu, fish and seafood stay at 8%). Since 25 Nov 2026 (Arianna), in recipes and Convert recipe alike.

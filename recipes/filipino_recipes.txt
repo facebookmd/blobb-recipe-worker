@@ -94,7 +94,7 @@ Serving size: 1 piece
 3 tbsp cane vinegar
 1 clove garlic
 --Absorbed oil
-5 tbsp vegetable oil
+vegetable oil for pan-frying
 SOURCE: https://panlasangpinoy.com/wprm_print/daing-na-bangus-recipe, https://www.manilaspoon.com/wprm_print/daing-na-bangus-milkfish-marinated-in-vinegar-and-garlic, https://bitemybun.com/daing-na-bangus-recipe
 
 
@@ -795,7 +795,7 @@ Servings: 20
 1/4 tsp black pepper
 20 lumpia wrapper
 --Absorbed oil
-5 1/4 tbsp vegetable oil
+vegetable oil for frying
 SOURCE: https://panlasangpinoy.com/wprm_print/lumpiang-shanghai-recipe, https://tasty.co/recipe/lumpia-lumpiang-shanghai, https://www.foxyfolksy.com/lumpiang-shanghai-filipino-spring-rolls/
 
 
@@ -813,7 +813,7 @@ Servings: 40
 1/4 tsp black pepper
 20 lumpia wrapper
 --Absorbed oil
-5 1/4 tbsp vegetable oil
+vegetable oil for frying
 SOURCE: https://thequirinokitchen.com/wprm_print/7694, https://www.foxyfolksy.com/lumpiang-shanghai-filipino-spring-rolls/, https://lemonsandanchovies.com/wprm_print/lumpiang-shanghai-filipino-fried-spring-rolls
 
 
@@ -909,7 +909,7 @@ Servings: 6
 2 Thai chili pepper
 2 tbsp chopped green onion
 --Absorbed oil
-2 tbsp vegetable oil
+vegetable oil for frying
 SOURCE: https://www.bitemybun.com/wprm_print/tokwat-baboy-recipe, https://www.recipesbynora.com/wprm_print/tokwat-baboy-recipe-fried-tofu-and-pork, https://www.kawalingpinoy.com/wprm_print/tokwat-baboy
 
 
@@ -926,7 +926,7 @@ Servings: 16
 1 pinch salt
 1 pinch black pepper
 --Absorbed oil
-1.5 tbsp vegetable oil
+vegetable oil for frying
 SOURCE: https://panlasangpinoy.com/wprm_print/kwek-kwek-recipe, https://www.iankewks.com/kwek-kwek-filipino-battered-eggs/, https://asianinspirations.com.au/recipes/deep-fried-quail-eggs-kwek-kwek/
 
 
@@ -1191,7 +1191,7 @@ Servings: 12
 12 lumpia wrapper
 1/2 cup sugar
 --Absorbed oil
-4.25 tbsp vegetable oil
+vegetable oil for frying
 SOURCE: https://www.hungryhuy.com/turon-recipe/, https://www.thelittleepicurean.com/wprm_print/turon-filipino-fried-banana-rolls, https://urbanblisslife.com/wprm_print/turon-banana-lumpia
 
 
@@ -1203,7 +1203,7 @@ Servings: 6
 12 saba banana
 1 cup brown sugar
 --Absorbed oil
-3.5 tbsp vegetable oil
+vegetable oil for frying
 SOURCE: https://panlasangpinoy.com/wprm_print/bananacue-recipe, https://simplybakings.com/wprm_print/classic-banana-cue, https://www.foxyfolksy.com/wprm_print/29574
 
 

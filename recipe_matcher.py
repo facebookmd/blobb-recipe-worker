@@ -3266,7 +3266,10 @@ def merge_output_rows(existing_rows, new_rows):
 def write_csv(output_rows, csv_path):
     """Export output_rows to CSV (flat values, no formulas) for app consumption."""
     fieldnames = list(OUT_COLS.keys()) + [
-        "_type","_confidence","_source","start_row","end_row"
+        "_type","_confidence","_source","start_row","end_row",
+        # The absorbed oil's fry type, and the rows it is a share of, so the
+        # import keeps them and the app's editor can recompute the oil.
+        "fry_type","fried",
     ]
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
@@ -4527,7 +4530,9 @@ _NOT_FRIED_FOOD_RE = re.compile(
 # With no meat, fish or tofu, the starchy food is what's fried (fries,
 # banana cue).
 _STARCHY_FRIED_RE = re.compile(
-    r"\b(potato(?:es)?|sweet\s+potato(?:es)?|plantains?|bananas?|saba|cassava|yuca|taro)\b",
+    r"\b(potato(?:es)?|sweet\s+potato(?:es)?|plantains?|bananas?|saba|cassava|yuca|taro|"
+    # Turon's filling is banana and jackfruit, rolled and fried together.
+    r"jackfruit|langka)\b",
     re.I)
 # The vegetables are fried with it (vegetable tempura, su-age eggplant).
 # Watery vegetables keep about twice the oil lean meat does unbreaded.
@@ -4616,7 +4621,8 @@ def _absorbed_oil(ingredients: list[str], fried: list[dict], pan_fried: bool = F
     roll, wrapper and filling. Otherwise meat, fish and tofu are what's
     fried; failing those, the starchy food and the vegetables together.
     Unbreaded fish in oil for pan-frying ([pan_fried]) is pan-fried fish.
-    None found, unbreaded fatty cuts (they lose fat), or skin-on chicken
+    Unbreaded fatty cuts are never a share (they lose fat), so with
+    nothing else fried they give 0 tbsp. None found, or skin-on chicken
     dusted or dredged (no net oil, MEXT 2020) gives 0 tbsp and no rows: the
     user picks in the app. Other meat dusted or dredged is dusted meat."""
     fry_type = _fry_type(ingredients)
@@ -4626,9 +4632,13 @@ def _absorbed_oil(ingredients: list[str], fried: list[dict], pan_fried: bool = F
         if (fry_type == "unbreaded" and pan_fried
                 and all(_FISH_RE.search(r["component_label"]) for r in rows)):
             fry_type = "pan-fried fish"
-        elif fry_type == "unbreaded" and all(
+        elif fry_type == "unbreaded" and any(
                 _FATTY_CUT_RE.search(r["component_label"]) for r in rows):
-            rows = []
+            # Fatty cuts lose fat rather than take up oil, fried alone or
+            # beside lean food: tokwa't baboy's oil is the tofu's (29 Nov
+            # 2026), not the pork belly's.
+            rows = [r for r in rows
+                    if not _FATTY_CUT_RE.search(r["component_label"])]
         elif _coated_skin_on_chicken(fry_type, " | ".join(ingredients), rows):
             rows = []
         elif _dusted_meat(fry_type, " | ".join(ingredients), rows):
