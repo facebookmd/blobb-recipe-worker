@@ -842,11 +842,11 @@
    "note": null
   },
   "mango_float": {
-   "kcal": 695,
+   "kcal": 300,
    "status": "recipe_match",
-   "url": "https://tasty.co/recipe/mango-float",
-   "basis": "Tasty's own amounts (5 mangoes, 4 cups cream, 14 oz condensed milk, 21 crackers) through our rows: 869 for its 8, 695 at our 10",
-   "note": "Swapped 29 Nov 2026: its printed 485 is far under its own amounts. Tasty's amounts since 29 Nov 2026 (Arianna): 5 mangoes, 4 cups cream, 1 1/4 cups condensed milk (its 14 oz can), 2 tsp vanilla, 1/2 tsp salt (was 4.5, 3 cups, 3/4 cup, 1 tsp, none): 548 -> 690, still cut into 10."
+   "url": "https://www.nestlegoodnes.com/ph/recipes/mango-float",
+   "basis": "Nestlé PH's own recipe for 8 (3 mangoes, 12 graham crackers, 250 ml all-purpose cream, 1/2 of a 300 ml can of condensed milk) through our rows; it prints no figure",
+   "note": "Nestlé's recipe since 29 Nov 2026 (Arianna), was Tasty's (4 cups heavy cream, 14 oz condensed milk, 5 mangoes, 21 crackers for 10: 690). The printed figures under 500 don't add up: Foxy Folksy's 349 (27 g fat, 25 g carbs, 4 g protein) is its cream and condensed milk alone, without its 24 grahams and 4 mangoes (about 470-570 counted). Mango is FNDDS's 210 g mango (USDA project 20261129135808). All-purpose cream is Nestlé Media Crema (267 kcal/100 g). Nestlé lists large mangoes; counted at 210 g, a large carabao is about 220-250 g of flesh (+5 a serving)."
   },
   "taho_": {
    "kcal": 511,
@@ -905,11 +905,11 @@
    "note": null
   },
   "mango_shake": {
-   "kcal": 350,
-   "status": "recipe_match",
+   "kcal": 272,
+   "status": "ok",
    "url": "https://simplybakings.com/wprm_print/filipino-mango-shake",
-   "basis": "Simply Bakings' own amounts per glass (1 mango, 2 tbsp brown sugar, 2 tbsp evaporated milk): ~350; it prints 272",
-   "note": "Reference corrected 25 Nov 2026 (Arianna)."
+   "basis": "272 per glass (1 mango, 2 tbsp brown sugar, 2 tbsp evaporated milk); its own amounts through our rows are 274",
+   "note": "Reference corrected 25 Nov 2026 (Arianna). Back to the printed 272 on 29 Nov 2026: with FNDDS's 210 g mango (was SR's 336 g, a big US fruit) its own amounts are 274, not ~350."
   },
   "tsokolate_": {
    "kcal": null,
