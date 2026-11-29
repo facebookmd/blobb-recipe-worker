@@ -21,6 +21,10 @@ import fry_rates
 import parse_recipe
 import recipe_matcher as matcher
 
+# Oil is rounded to the nearest 1/8 tbsp (13.6 g a tbsp), so a computed
+# amount is within half of that of its rate x fried grams.
+HALF_EIGHTH_TBSP_G = matcher.OIL_GRAMS_PER_TBSP / 16 + 1e-9
+
 
 @pytest.mark.parametrize("line, name", [
     ("3 cups vegetable oil for frying", "vegetable oil"),
@@ -170,7 +174,7 @@ def test_skinless_karaage_keeps_4_3_percent_of_the_chicken(tmp_path, monkeypatch
     # 2 thighs (388 g) / 4 servings = 97 g; 4.3% = 4.2 g of oil = 0.31 tbsp.
     assert oil["fry_type"] == "dusted meat"
     assert oil["unit_label"] == "tbsp"
-    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(97 * 0.043, rel=0.01)
+    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(97 * 0.043, abs=HALF_EIGHTH_TBSP_G)
     # Not the pot: 3 cups / 4 servings would be 163 g.
     assert oil["portion_amt"] * oil["unit_grams"] < 10
     # The chicken is what it's a share of; the starch isn't.
@@ -194,7 +198,7 @@ def test_fries_are_thick_cut_potato(tmp_path, monkeypatch):
     oil = oil_row(rows)
     # 1 large potato (369 g) a serving; 5% = 18.5 g of oil.
     assert oil["fry_type"] == "thick-cut"
-    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(369 * 0.05, rel=0.01)
+    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(369 * 0.05, abs=HALF_EIGHTH_TBSP_G)
     [potato] = [r for r in rows if "potato" in r["component_label"]]
     assert potato.get("fried")
 
@@ -286,7 +290,7 @@ def test_plain_fried_vegetables_keep_10_percent(tmp_path, monkeypatch):
     oil = oil_row(rows)
     # Half an eggplant (229 g) a serving; watery vegetables keep 10%.
     assert oil["fry_type"] == "unbreaded veg"
-    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(229 * 0.10, rel=0.01)
+    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(229 * 0.10, abs=HALF_EIGHTH_TBSP_G)
     [eggplant] = [r for r in rows if "eggplant" in r["component_label"].lower()]
     assert eggplant.get("fried")
 
@@ -302,7 +306,7 @@ def test_starchy_and_vegetables_fry_together(tmp_path, monkeypatch):
     # Both go in the oil; with a vegetable in the mix, unbreaded veg (10%):
     # (260 g + 458 g) / 2 servings = 359 g a serving.
     assert oil["fry_type"] == "unbreaded veg"
-    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(359 * 0.10, rel=0.01)
+    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(359 * 0.10, abs=HALF_EIGHTH_TBSP_G)
     fried = {r["component_label"].lower() for r in rows if r.get("fried")}
     assert any("sweet potato" in f for f in fried)
     assert any("eggplant" in f for f in fried)
@@ -320,7 +324,7 @@ def test_vegetable_tempura_batters_every_piece(tmp_path, monkeypatch):
     # Battered (15%) on the sweet potato and the eggplant, not just the
     # sweet potato: 359 g a serving.
     assert oil["fry_type"] == "battered"
-    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(359 * 0.15, rel=0.01)
+    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(359 * 0.15, abs=HALF_EIGHTH_TBSP_G)
     fried = {r["component_label"].lower() for r in rows if r.get("fried")}
     assert len(fried) == 2 and not any("flour" in f for f in fried)
 
@@ -335,7 +339,7 @@ def test_meat_is_fried_before_vegetables(tmp_path, monkeypatch):
     oil = oil_row(rows)
     # Lean meat, unbreaded: 5% of the chicken only.
     assert oil["fry_type"] == "unbreaded"
-    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(194 * 0.05, rel=0.01)
+    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(194 * 0.05, abs=HALF_EIGHTH_TBSP_G)
 
 
 def test_a_bone_in_weight_fries_its_edible_part(tmp_path, monkeypatch):
@@ -351,7 +355,7 @@ def test_a_bone_in_weight_fries_its_edible_part(tmp_path, monkeypatch):
     assert "bone 17% left out" in chicken["notes"]
     chicken_grams = chicken["portion_amt"] * chicken["unit_grams"]
     oil = oil_row(rows)
-    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(chicken_grams * 0.043, rel=0.01)
+    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(chicken_grams * 0.043, abs=HALF_EIGHTH_TBSP_G)
 
 
 def test_no_rates_means_no_guess(tmp_path, monkeypatch):
@@ -431,7 +435,7 @@ def test_a_wrapper_fries_the_whole_roll(tmp_path, monkeypatch):
     assert oil["fry_type"] == "wrapped"
     assert {r["component_label"] for r in fried} == {"ground pork", "eggplant", "spring roll wrapper"}
     grams = sum(r["portion_amt"] * r["unit_grams"] for r in fried)
-    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(grams * 0.08, rel=0.01)
+    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(grams * 0.08, abs=HALF_EIGHTH_TBSP_G)
 
 
 def test_unbreaded_fish_in_oil_for_pan_frying_is_pan_fried_fish(tmp_path, monkeypatch):
@@ -443,7 +447,7 @@ def test_unbreaded_fish_in_oil_for_pan_frying_is_pan_fried_fish(tmp_path, monkey
     oil = oil_row(rows)
     # One fillet (116 g) a serving; 8%.
     assert oil["fry_type"] == "pan-fried fish"
-    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(116 * 0.08, rel=0.01)
+    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(116 * 0.08, abs=HALF_EIGHTH_TBSP_G)
 
 
 def test_deep_fried_fish_stays_unbreaded(tmp_path, monkeypatch):
@@ -454,7 +458,7 @@ def test_deep_fried_fish_stays_unbreaded(tmp_path, monkeypatch):
     ])
     oil = oil_row(rows)
     assert oil["fry_type"] == "unbreaded"
-    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(116 * 0.05, rel=0.01)
+    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(116 * 0.05, abs=HALF_EIGHTH_TBSP_G)
 
 
 def test_a_fatty_cut_beside_lean_food_adds_no_oil(tmp_path, monkeypatch):
@@ -470,7 +474,7 @@ def test_a_fatty_cut_beside_lean_food_adds_no_oil(tmp_path, monkeypatch):
     assert oil["fry_type"] == "unbreaded"
     assert [r["component_label"] for r in fried] == ["firm tofu"]
     grams = fried[0]["portion_amt"] * fried[0]["unit_grams"]
-    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(grams * 0.05, rel=0.01)
+    assert oil["portion_amt"] * oil["unit_grams"] == pytest.approx(grams * 0.05, abs=HALF_EIGHTH_TBSP_G)
 
 
 def test_jackfruit_fries_in_the_roll(tmp_path, monkeypatch):
@@ -482,3 +486,10 @@ def test_jackfruit_fries_in_the_roll(tmp_path, monkeypatch):
     ])
     fried = {r["component_label"] for r in rows if r.get("fried")}
     assert fried == {"jackfruit", "spring roll wrapper"}
+
+
+@pytest.mark.parametrize("tbsp, rounded", [
+    (1.032, 1.0), (0.31, 0.25), (0.10, 0.125), (0.01, 0.125), (0.0, 0.0),
+    (1.19, 1.25)])
+def test_oil_rounds_to_an_eighth_tbsp(tbsp, rounded):
+    assert matcher._eighth_tbsp(tbsp) == rounded

@@ -4615,7 +4615,7 @@ def _fried_kind(ingredient: str) -> str | None:
 
 
 def _absorbed_oil(ingredients: list[str], fried: list[dict], pan_fried: bool = False):
-    """(fry type, tbsp per serving, the rows it is a share of) for a recipe's
+    """(fry type, tbsp per serving to the 1/8, the rows it is a share of) for a recipe's
     frying oil. [fried] holds the recipe's possible fried rows so far, each
     with "_fried_kind" and "_fried_grams". A wrapped recipe fries the whole
     roll, wrapper and filling. Otherwise meat, fish and tofu are what's
@@ -4659,7 +4659,15 @@ def _absorbed_oil(ingredients: list[str], fried: list[dict], pan_fried: bool = F
     rates = fry_rates.rates()
     if fry_type not in rates:
         raise fry_rates.FryTypesUnavailable(f"No frying rate for {fry_type!r} in fry_types.")
-    return fry_type, grams * rates[fry_type] / OIL_GRAMS_PER_TBSP, rows
+    return fry_type, _eighth_tbsp(grams * rates[fry_type] / OIL_GRAMS_PER_TBSP), rows
+
+
+def _eighth_tbsp(tbsp: float) -> float:
+    """[tbsp] to the nearest 1/8 tbsp, as the app's wheel shows it ("1 tbsp",
+    not "1.032 tbsp"; 29 Nov 2026). Any oil at all is at least 1/8 tbsp."""
+    if tbsp <= 0:
+        return 0.0
+    return max(round(tbsp * 8), 1) / 8
 
 
 # Messages from the last build_output_rows: lines that name no template but
