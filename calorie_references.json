@@ -1402,11 +1402,11 @@
    "note": "Medium flour tortillas (45 g, near Taste of Home's 8-inch) and 1 cup cheddar since 25 Nov 2026 (Arianna); hash browns kept: 576 -> 469."
   },
   "meatloaf_": {
-   "kcal": 338,
+   "kcal": 404,
    "status": "ok",
-   "url": "https://natashaskitchen.com/meatloaf-recipe/",
-   "basis": "338 per serving of 8",
-   "note": "Brown sugar counts packed since 28 Nov 2026 (4.6 g a tsp, 220 g a cup, as FNDDS; was unpacked, 3 g). 380 -> 387 (+15%): Natasha's printed 338 fits 85/15 beef, ours is 80/20 (about +43)."
+   "url": "https://www.recipetineats.com/meatloaf-recipe/",
+   "basis": "404 per serving of 8 (2 lb beef, \"preferably not lean\"); its own amounts through our rows are 374",
+   "note": "Swapped 29 Nov 2026 (Arianna): Natasha's printed 338 fits 85/15 beef (its own amounts are 386 at 80/20). 80/20 stays: butchers and food media name it the classic meatloaf beef, and RecipeTin and Once Upon a Chef call for fatty beef or 80% chuck. Brown sugar counts packed since 28 Nov 2026: 380 -> 387."
   },
   "southern_fried_chicken": {
    "kcal": null,
