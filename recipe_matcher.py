@@ -100,11 +100,11 @@ BUILTIN_BOOSTS = [
     # 80/20 is the everyday supermarket grind; scored, "ground beef" lands on
     # the 95/5 row or an FNDDS "Beef, ground" with only a cubic-inch portion.
     {"trigger": "ground beef",   "boost": "beef ground 80 lean raw", "fdc_id": "174036", "weight": 0.7,
-     "exclude": ["pork","lean","90%","93%","95%","85%","cooked","browned","crumbles"]},
+     "exclude": ["pork","lean","cooked","browned","crumbles"], "unless_lean_share": True},
     {"trigger": "minced beef",   "boost": "beef ground 80 lean raw", "fdc_id": "174036", "weight": 0.7,
-     "exclude": ["pork","lean","cooked","browned"]},
+     "exclude": ["pork","lean","cooked","browned"], "unless_lean_share": True},
     {"trigger": "beef mince",    "boost": "beef ground 80 lean raw", "fdc_id": "174036", "weight": 0.7,
-     "exclude": ["pork","lean","cooked","browned"]},
+     "exclude": ["pork","lean","cooked","browned"], "unless_lean_share": True},
     # Plain white bread isn't in the first 160 search hits for "bread", so
     # scoring picks among egg, cheese and Italian breads. Bare "bread" only.
     {"trigger": "bread",         "boost": "bread white commercially prepared", "fdc_id": "174924",
@@ -1035,6 +1035,10 @@ def apply_boosts(ingredient, boost_rules, category=""):
                 said[0] if t in COLOR_WORDS else t for t in normalise(rule["boost"]).split())}
         if any(ex.lower() in ing for ex in rule.get("exclude", [])):
             continue
+        # The 80/20 default is for a line naming no share: "85/15 ground
+        # beef" and "90/10" are their own rows (29 Nov 2026).
+        if rule.get("unless_lean_share") and _lean_share(normalise(ingredient).split())[0] is not None:
+            continue
         rule_cat = rule.get("category", "").lower()
         if rule_cat and rule_cat not in cat:
             continue
@@ -1107,6 +1111,10 @@ def get_portion_override(ingredient: str, boost_rules: list, unit: str = "",
         if not _boost_trigger_matches(ingredient, rule["trigger"], rule.get("exact", False)):
             continue
         if any(ex.lower() in ing for ex in rule.get("exclude", [])):
+            continue
+        # The 80/20 default is for a line naming no share: "85/15 ground
+        # beef" and "90/10" are their own rows (29 Nov 2026).
+        if rule.get("unless_lean_share") and _lean_share(normalise(ingredient).split())[0] is not None:
             continue
         rule_unit = rule.get("portion_unit", "").lower().strip()
         if unit_rules_only and not rule_unit:
@@ -2279,16 +2287,60 @@ def _lacking_order(lacked: list[str], row: dict) -> tuple[int, int]:
     return len(lacked), int(bool(lacked) and food_name_search.is_branded_row(row))
 
 
+# A ground meat's lean share, however it's said (29 Nov 2026): "85% lean",
+# "85 lean", "85/15", "85% lean meat / 15% fat". USDA's standard rows say
+# "85/15" and never "lean", so a line's "lean" counted as a word they lack
+# and "85% lean ground beef" took "Beef, Australian, imported, grass-fed,
+# ground, 85% lean / 15% fat" over "Ground beef, 85/15, raw". The share is
+# read once, as one fact: a row has the line's share or lacks it.
+LEAN_SHARE_MEAT_WORDS = {"ground", "mince", "minced"}
+_LEAN_SHARE_RE = re.compile(r"\d{2}")
+_LEAN_SHARE_TAIL_RE = re.compile(r"\d{1,2}|lean|meat|fat")
+
+
+def _lean_share(tokens) -> tuple[int | None, set[int]]:
+    """The lean share a ground meat's normalised tokens say, and the
+    indexes of the tokens saying it: a two-digit number followed by "lean"
+    or by the fat's number ("85 lean meat 15 fat", "85 15")."""
+    tokens = list(tokens)
+    if not LEAN_SHARE_MEAT_WORDS & set(tokens):
+        return None, set()
+    for i, tok in enumerate(tokens[:-1]):
+        nxt = tokens[i + 1]
+        if _LEAN_SHARE_RE.fullmatch(tok) and (nxt == "lean" or re.fullmatch(r"\d{1,2}", nxt)):
+            span = {i}
+            j = i + 1
+            while j < len(tokens) and j - i <= 4 and _LEAN_SHARE_TAIL_RE.fullmatch(tokens[j]):
+                span.add(j)
+                j += 1
+            return int(tok), span
+    return None, set()
+
+
+def _row_lean_share(row: dict) -> int | None:
+    for key in ("display_name", "description", "raw_description"):
+        share = _lean_share(normalise(str(row.get(key) or "")).split())[0]
+        if share is not None:
+            return share
+    return None
+
+
 def _food_words_lacked(query, row: dict) -> list[str]:
     """The words of the line naming the food (not NOT_THE_FOOD_WORDS) that a
-    foods row doesn't say ([_names_word])."""
+    foods row doesn't say ([_names_word]). A ground meat's lean share is
+    one word, lacked unless the row has the same share ([_lean_share])."""
     # An FNDDS meat or fish row is cooked without saying it
     # (_is_as_eaten_meat): "cooked pork belly" is "Pork, belly", not a
     # branded "Fully Cooked Pork Belly" (26 Nov 2026).
     as_eaten = _is_as_eaten_meat(row)
-    return [w for w in query.tokens
-            if w.strip() and w not in NOT_THE_FOOD_WORDS and not _names_word(w, row)
-            and not (as_eaten and w == "cooked")]
+    share, span = _lean_share(query.tokens)
+    lacked = [w for i, w in enumerate(query.tokens)
+              if i not in span
+              and w.strip() and w not in NOT_THE_FOOD_WORDS and not _names_word(w, row)
+              and not (as_eaten and w == "cooked")]
+    if share is not None and _row_lean_share(row) != share:
+        lacked.append(f"{share} lean")
+    return lacked
 
 
 def _recipe_rows(text: str):
@@ -2584,6 +2636,15 @@ def _match_ingredient_once(ingredient, boost_rules=None, threshold=0.45,
                              or (best.tier >= 2 and line_top.bucket < 1000)):
             found = rewritten
     rows, split, query = found
+    # A lean share is searched as USDA says it too: "85% lean ground beef"
+    # found 60 products named "85% LEAN / 15% FAT GROUND BEEF" and never
+    # "Ground beef, 85/15, raw" (29 Nov 2026). Those rows first.
+    share, share_span = _lean_share(query.tokens)
+    if share is not None:
+        usda_form = " ".join(w for i, w in enumerate(query.tokens) if i not in share_span)
+        shared = _recipe_rows(f"{share}/{100 - share} {usda_form}")[0]
+        seen_ids = {r.get("id") for r in shared}
+        rows = [*shared, *(r for r in rows if r.get("id") not in seen_ids)]
     line_words = normalise(ingredient).split()
     line_cooked = is_cooked or any(COOKING_WORD_RE.fullmatch(w) or w in PRODUCT_PREP_WORDS
                                    for w in line_words)
@@ -2606,6 +2667,11 @@ def _match_ingredient_once(ingredient, boost_rules=None, threshold=0.45,
     by_can = unit.strip().lower() in ("can", "cans")
     ranked, first_of_food, unsaid_of_food = [], {}, {}
     said = {food_name_search.word_stem(t) for t in [*line_words, *query.tokens]}
+    # A line's lean share picks rows (_food_words_lacked), not their rank:
+    # a row whose name happens to say "lean" ranked a tier above USDA's
+    # "Ground beef, 85/15, raw" (29 Nov 2026).
+    rank_query = (food_name_search.Query.parse(" ".join(
+        w for i, w in enumerate(query.tokens) if i not in share_span)) if share_span else query)
     name_count = Counter(normalise(r.get("display_name") or "") for r in top)
     for i, row in enumerate(top):
         build = (_build_supabase_branded_food if food_name_search.is_branded_row(row)
@@ -2615,7 +2681,7 @@ def _match_ingredient_once(ingredient, boost_rules=None, threshold=0.45,
             continue
         if _is_unasked_dish(food, query_tokens):
             continue
-        rank = layer1_rank = food_name_search.score_row(query, row)
+        rank = layer1_rank = food_name_search.score_row(rank_query, row)
         delta = _recipe_variant_delta(query, row, line_cooked and not line_raw, skinless, raw_known)
         # A skin-on line's food with its skin, as for chicken cuts
         # (_chicken_cut): "skin-on pork belly" is "Pork, belly, with skin,
