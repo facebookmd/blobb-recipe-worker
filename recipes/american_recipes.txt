@@ -595,7 +595,7 @@ Chicken Caesar Salad
 ID: chicken_caesar_salad
 AKA: Caesar salad with chicken", "Grilled chicken caesar salad
 Servings: 4
-1.5 lb boneless skinless chicken breast
+4 small broiled skinless chicken breast
 1 tbsp olive oil
 1/2 tsp salt
 1/4 tsp black pepper
