@@ -20,7 +20,7 @@
    "status": "ok",
    "url": "https://pickledplum.com/ramen-egg-recipe/",
    "basis": "per egg",
-   "note": null
+   "note": "Checked 29 Nov 2026: 72 for the egg, 100 if all of Pickled Plum's marinade went into 4 eggs; its 82 is a fair share of it."
   },
   "tonkatsu_": {
    "kcal": 414,
@@ -233,18 +233,18 @@
    "note": "Shrimp by the piece is FNDDS's boiled shrimp (15 g a large one) since 16 Nov 2026: 109 -> 118."
   },
   "spinach_ohitashi": {
-   "kcal": 34,
-   "status": "ok",
+   "kcal": 28,
+   "status": "recipe_match",
    "url": "https://norecipes.com/wprm_print/spinach-ohitashi-japanese-spinach-salad",
-   "basis": "4 servings",
-   "note": null
+   "basis": "Norecipes for 4 (340 g spinach, 1 cup dashi, 1 tbsp soy, 1 tsp mirin) through our rows, dashi as our Dashi Stock (12 a cup)",
+   "note": "Swapped 29 Nov 2026: its printed 34 is above its own amounts."
   },
   "tamagoyaki_": {
-   "kcal": 130,
-   "status": "ok",
+   "kcal": 144,
+   "status": "recipe_match",
    "url": "https://www.chopstickchronicles.com/tamagoyaki/",
-   "basis": "2 servings",
-   "note": null
+   "basis": "Chopstick Chronicles' atsuyaki tamago for 2 (3 eggs, 2 tsp sugar, 1 tsp oil) through our rows",
+   "note": "Swapped 29 Nov 2026: its printed 130 is under 3 large eggs alone (214 for 2)."
   },
   "cucumber_salad": {
    "kcal": 37,
@@ -667,11 +667,11 @@
    "note": "Ours is the large roll (20 a batch), so per piece is bigger by design; per batch ours 2,660 vs Foxy Folksy 1,680."
   },
   "lumpia_shanghai_small": {
-   "kcal": 48,
-   "status": "ok",
+   "kcal": 70,
+   "status": "recipe_match",
    "url": "https://www.foxyfolksy.com/lumpiang-shanghai-filipino-spring-rolls/",
-   "basis": "per small piece (35 a batch); Tasty 32 (50 a batch)",
-   "note": null
+   "basis": "Foxy Folksy's own batch (1 lb pork, carrot, pepper, onion, 1/2 cup flour, egg, 35 wrappers at half our large wrapper) plus our absorbed oil rate, cut into our 40",
+   "note": "Swapped 29 Nov 2026: its printed 48 is under its pork and wrappers alone (~52 a piece at 35). 80 a piece at its 35."
   },
   "atchara_": {
    "kcal": null,
@@ -730,11 +730,11 @@
    "note": null
   },
   "ensaladang_talong": {
-   "kcal": 92,
-   "status": "ok",
+   "kcal": 43,
+   "status": "recipe_match",
    "url": "https://simplybakings.com/wprm_print/ensaladang-talong",
-   "basis": "4 servings (Bite My Bun 190/3)",
-   "note": null
+   "basis": "Simply Bakings for 4 (2 Chinese eggplants, 3 cups cubed at our long eggplant, 2 tomatoes, 1 onion, 2 tbsp soy) through our rows",
+   "note": "Swapped 29 Nov 2026: its printed 92 is twice its own amounts. Ours has 7 cups of eggplant and 1/4 cup vinegar, so higher: amounts, Arianna's call."
   },
   "pancit_bihon": {
    "kcal": 389,
@@ -814,11 +814,11 @@
    "note": null
   },
   "bibingka_": {
-   "kcal": 367,
-   "status": "ok",
+   "kcal": 409,
+   "status": "recipe_match",
    "url": "https://panlasangpinoy.com/wprm_print/bibingka-recipe",
-   "basis": "Panlasang Pinoy for 3, the same ingredients and amounts as ours, 734 a serving; ours cuts the batch into 6, so 367. Holds for its own amounts (~818)",
-   "note": "Rechecked 25 Nov 2026."
+   "basis": "Panlasang Pinoy's own amounts (as ours) through our rows, its batch cut into our 6",
+   "note": "Swapped 29 Nov 2026: its printed 734 for 3 (367 at our 6) is under its own amounts (~818 for 3)."
   },
   "puto_": {
    "kcal": 118,
@@ -842,11 +842,11 @@
    "note": null
   },
   "mango_float": {
-   "kcal": 485,
-   "status": "ok",
+   "kcal": 695,
+   "status": "recipe_match",
    "url": "https://tasty.co/recipe/mango-float",
-   "basis": "8 servings",
-   "note": null
+   "basis": "Tasty's own amounts (5 mangoes, 4 cups cream, 14 oz condensed milk, 21 crackers) through our rows: 869 for its 8, 695 at our 10",
+   "note": "Swapped 29 Nov 2026: its printed 485 is far under its own amounts. Ours is less cream (3 cups) and condensed milk (3/4 cup) and 4.5 mangoes, so lower: amounts, Arianna's call."
   },
   "taho_": {
    "kcal": 511,
@@ -926,11 +926,11 @@
    "note": "Pancetta 4 -> 8 oz, butter 2 -> 4 tbsp, oil 2 -> 3 tbsp since 19 Nov 2026 (Arianna), toward Biting at the Bits (11 oz pancetta, 1/2 cup butter, 4 tbsp oil), whose figure holds for its amounts (~400 per 1/2 cup). Second reference added 25 Nov 2026 (Arianna): The Clever Carrot's classic ragu (2 tbsp butter, 2 tbsp oil, 2 oz pancetta, 1 lb beef and pork, 1 cup milk, 1 cup wine, 28 oz tomatoes; 5-6 cups). Biting at the Bits is the richest version found (11 oz pancetta, 1/2 cup butter). Half the drippings skimmed since 26 Nov 2026: 331 -> 310. Both references are printed or rescaled figures, not our raw rows, so they stay. Recomputed 28 Nov 2026: The Clever Carrot's figure is its own amounts with our rows, so it takes the same cooked basis as ours: its 1 lb of meat over 11 half cups, 105 kcal raw a serving, loses 14% skimmed (as ours, 143.5 raw -> 123 cooked plus kept drippings): 252 -> 237, and the mean 329 -> 321."
   },
   "italian_meatballs": {
-   "kcal": 89,
-   "status": "ok",
+   "kcal": 86,
+   "status": "recipe_match",
    "url": "https://grantourismotravels.com/wprm_print/best-meatballs-recipe-for-the-tastiest-juiciest-italian-style-meatballs",
-   "basis": "per meatball: Grantourismo 115 (30), Posh Journal 63 (24)",
-   "note": null
+   "basis": "Grantourismo's meatballs for 30 (400 g pork, 250 g beef, ricotta, parmesan, pecorino, 2 tbsp oil for the onion) through our rows; no sauce, no frying oil",
+   "note": "Swapped 29 Nov 2026: its printed 115 includes 600 ml tomato sauce; its 1/4 cup frying oil would add up to 17. Posh Journal's 63 dropped (meatballs half the size)."
   },
   "chicken_milanese": {
    "kcal": 332,
@@ -1031,11 +1031,11 @@
    "note": "Swapped 25 Nov 2026 (Arianna): Marcellina's 481 for 4, rescaled to 6, was a guess at its serving. Chef John's has raisins too; ours adds pine nuts and pecorino."
   },
   "sausage_and_peppers": {
-   "kcal": 574,
-   "status": "ok",
+   "kcal": 512,
+   "status": "recipe_match",
    "url": "https://www.spendwithpennies.com/sausage-and-peppers/",
-   "basis": "4 servings: 1 lb Italian sausage, 2 tbsp olive oil and 2 tbsp butter",
-   "note": "2 tbsp olive oil and 2 tbsp butter since 19 Nov 2026 (Arianna), Spend with Pennies' fats (was 1 tbsp oil). Same 1 lb sausage for 4. 1/3 cup dry white wine added 25 Nov 2026 (Arianna), as Spend with Pennies: 499 -> 515. Ours now has all its ingredients; its 574 is above them (~520)."
+   "basis": "Spend with Pennies' own amounts for 4 (diced tomatoes in) through our rows",
+   "note": "Swapped 29 Nov 2026: its printed 574 is above its own amounts. Ours adds broth, oregano and a third pepper."
   },
   "margherita_pizza": {
    "kcal": 210,
@@ -1227,11 +1227,11 @@
    "note": "Swapped 25 Nov 2026 (Arianna): Chef Dennis' 910 was 2 servings from 1/2 lb linguine, twice the butter and Romano. Linguine 6 -> 8 cups cooked since 19 Nov 2026."
   },
   "linguine_alle_vongole": {
-   "kcal": 703,
-   "status": "ok",
+   "kcal": 663,
+   "status": "recipe_match",
    "url": "https://www.olivemagazine.com/recipes/fish-and-seafood/linguine-alle-vongole/",
-   "basis": "mean of Olive 936 and Petite Cook 470",
-   "note": null
+   "basis": "Olive's own amounts for 4 (1 kg clams in shell at ~20% meat, 450 g linguine, 5 tbsp oil, 250 ml wine), without its pangrattato topping, through our rows",
+   "note": "Swapped 29 Nov 2026: its printed 936 is above its own amounts with the pangrattato (~830). The pangrattato (3 tbsp oil, 3 slices sourdough) adds ~160; ours has none. Petite Cook (470) dropped; its page was down."
   },
   "bucatini_all_amatriciana": {
    "kcal": 781,
@@ -1241,11 +1241,11 @@
    "note": null
   },
   "spaghetti_alla_puttanesca": {
-   "kcal": 480,
+   "kcal": 596,
    "status": "ok",
-   "url": "https://culinaryginger.com/wprm_print/traditional-spaghetti-alla-puttanesca",
-   "basis": "mean of Culinary Ginger 364 and RecipeTin 596",
-   "note": null
+   "url": "https://www.recipetineats.com/spaghetti-alla-puttanesca/",
+   "basis": "RecipeTin for 2 (200 g spaghetti, 2 tbsp oil, 400 g crushed tomato); its own amounts through our rows are 602",
+   "note": "Swapped 29 Nov 2026: Culinary Ginger's 364 (its own amounts ~700) dropped."
   },
   "gnocchi_alla_sorrentina": {
    "kcal": 447,
@@ -1472,11 +1472,11 @@
    "note": null
   },
   "cheeseburger_": {
-   "kcal": 755,
-   "status": "ok",
+   "kcal": 657,
+   "status": "recipe_match",
    "url": "https://www.recipetineats.com/cheeseburger-recipe/",
-   "basis": "755 per burger, sauce not counted",
-   "note": null
+   "basis": "RecipeTin's single burgers for 4 (600 g 80/20 beef, 1 tbsp oil, bun, cheese, lettuce, tomato, onion, gherkin; no sauces) through our rows",
+   "note": "Swapped 29 Nov 2026: its printed 755 fits its beef split 3 ways, not 4."
   },
   "grilled_cheese_sandwich": {
    "kcal": 400,
@@ -1675,11 +1675,11 @@
    "note": null
   },
   "chocolate_milkshake": {
-   "kcal": 390,
-   "status": "ok",
+   "kcal": 418,
+   "status": "recipe_match",
    "url": "https://www.hersheyland.com/recipes/hersheys-chocolate-milkshake.html",
-   "basis": "390 per 10 oz glass",
-   "note": null
+   "basis": "Hershey's for 2 (2 cups ice cream, 1/2 cup milk, 1/4 cup syrup) through our rows",
+   "note": "Swapped 29 Nov 2026: its printed 390 is under its own amounts. Ours has 2/3 cup milk."
   }
  }
 }
