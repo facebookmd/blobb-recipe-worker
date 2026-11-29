@@ -1528,11 +1528,11 @@
    "note": "Reference serves 6-8 (nutrition per 8); ours is a main-course quarter."
   },
   "chicken_caesar_salad": {
-   "kcal": 897,
-   "status": "ok",
-   "url": "https://www.spendwithpennies.com/chicken-caesar-salad/",
-   "basis": "Spend with Pennies for 4: a chicken breast each (4), 1 cup mayonnaise in the dressing, 2 tbsp oil, croutons, parmesan; 897. Holds for its own amounts (~860)",
-   "note": "Rechecked 25 Nov 2026. Ours is 38% under, from amounts: 6 oz chicken and 2 tbsp mayonnaise a salad (its about 8 oz and 4 tbsp). RecipeTin's 396 is a side salad with no chicken."
+   "kcal": 491,
+   "status": "recipe_match",
+   "url": "https://www.tasteofhome.com/recipes/quick-chicken-caesar-salad/",
+   "basis": "Taste of Home's own amounts (6 cups romaine, 1 lb chicken breast, 2 cups croutons, 3/4 cup parmesan, 6 tbsp olive oil, 1/3 cup lemon juice) through our rows as a main for 4: 491. Its printed 318 for 6 adds up (327)",
+   "note": "Swapped 29 Nov 2026 (Arianna) after four sources: Taste of Home adds up and sits next to FNDDS's chicken Caesar (a 286 g salad, 180, plus a 44 g dressing packet, 238: about 420). Spend with Pennies' 897 (its own amounts 959: 1 cup mayonnaise for 4, a 272 g breast each) and RecipeTin (about 1,100 as a meal for 3: 1 cup mayonnaise, bacon) are heavy mayonnaise versions. Ours has 6 oz raw chicken a salad to its 4."
   },
   "jambalaya_": {
    "kcal": 673,
