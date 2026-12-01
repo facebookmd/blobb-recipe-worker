@@ -1021,7 +1021,7 @@
    "status": "ok",
    "url": "https://www.jocooks.com/recipes/osso-buco/",
    "basis": "4 veal shanks, 3 tbsp oil (RecipeTin 549 per 516 g, worked out with beef chuck)",
-   "note": "Veal shank 2.5 -> 3.5 lb for 4 (about 14 oz a shank) since 25 Nov 2026 (Arianna), as Jo Cooks' 2-inch shanks (48 g protein a serving): 415 -> 477."
+   "note": "Veal shank 2.5 -> 3.5 lb for 4 (about 14 oz a shank) since 25 Nov 2026 (Arianna), as Jo Cooks' 2-inch shanks (48 g protein a serving): 415 -> 477. Stays by weight (1 Dec 2026): SR 17277's braised 'piece' (194 g) is the yield of 1 lb raw shank with bone, not a shank; 4 of them read about 557 a serving, and Jo Cooks' 48 g protein is about 150 g of braised meat a serving, as the weight gives."
   },
   "beef_braciole": {
    "kcal": 405,
@@ -1427,7 +1427,7 @@
    "status": "recipe_match",
    "url": "https://www.onceuponachef.com/recipes/baby-back-ribs-smoker-or-oven.html",
    "basis": "Once Upon a Chef's own amounts (2 racks for 4): ~750; its 1,298 and 103 g protein a serving are beyond half a rack of meat",
-   "note": "Reference corrected 25 Nov 2026 (Arianna)."
+   "note": "Reference corrected 25 Nov 2026 (Arianna). Ribs counted since 1 Dec 2026: 4 lb raw back ribs (bone 37% left out) -> '26 cooked pork rib', FNDDS's cooked rib with the bone out (35 g, 254 kcal/100 g); 2 racks of 12 to 13 ribs (smokedbbqsource, Wide Open Country, Bearded Butchers): 762 -> 702."
   },
   "roast_chicken": {
    "kcal": 532,

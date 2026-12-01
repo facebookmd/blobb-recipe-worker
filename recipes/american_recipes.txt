@@ -321,7 +321,7 @@ BBQ Baby Back Ribs
 ID: bbq_baby_back_ribs
 AKA: Barbecue ribs", "Oven baked ribs", "Baby back ribs", "BBQ ribs
 Servings: 4
-4 lb pork baby back ribs
+26 cooked pork rib
 3 tbsp brown sugar
 1 tbsp smoked paprika
 1.5 tsp garlic powder
