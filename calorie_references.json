@@ -1035,7 +1035,7 @@
    "status": "recipe_match",
    "url": "https://www.spendwithpennies.com/sausage-and-peppers/",
    "basis": "Spend with Pennies' own amounts for 4 (diced tomatoes in) through our rows",
-   "note": "Swapped 29 Nov 2026: its printed 574 is above its own amounts. Ours adds broth, oregano and a third pepper."
+   "note": "Swapped 29 Nov 2026: its printed 574 is above its own amounts. Ours adds broth, oregano and a third pepper. Sausage counted since 1 Dec 2026: 1 lb -> '4 Italian sausage', SR's 101 g raw link: 515 -> 479."
   },
   "margherita_pizza": {
    "kcal": 210,
@@ -1049,7 +1049,7 @@
    "status": "ok",
    "url": "https://www.chiselandfork.com/homemade-pepperoni-pizza/",
    "basis": "per slice (8)",
-   "note": "Mozzarella 1.5 -> 2 cups (8 oz) and 1/4 cup parmesan since 25 Nov 2026 (Arianna), as Chisel & Fork: 197 -> 230."
+   "note": "Mozzarella 1.5 -> 2 cups (8 oz) and 1/4 cup parmesan since 25 Nov 2026 (Arianna), as Chisel & Fork: 197 -> 230. Pepperoni counted since 1 Dec 2026: 2 oz -> '28 slice pepperoni' (SR's 2 g piece), same calories."
   },
   "calzone_": {
    "kcal": 555,

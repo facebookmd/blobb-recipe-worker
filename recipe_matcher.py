@@ -1173,6 +1173,20 @@ def _is_basis_portion(p: dict) -> bool:
             and bool(_BASIS_LABEL_RE.match(p.get("label") or "")))
 
 
+def _extra_count_keywords(food: dict, unit: str) -> list[str]:
+    """Count words a row uses for one of itself beyond PORTION_UNIT_KEYWORDS
+    (1 Dec 2026): a sausage's "link" is one sausage ("4 Italian sausage" is
+    SR's 101 g link, not a lent 80 g "medium"), and a sliced food's "piece"
+    is one slice ("28 slice pepperoni" is SR's 2 g piece, not 3 oz)."""
+    u = (unit or "").lower().strip()
+    desc = (food.get("raw_description") or food.get("display_name") or "").lower()
+    if u in ("", "piece", "pieces") and re.search(r"\bsausages?\b", desc):
+        return ["link"]
+    if u in ("slice", "slices") and re.search(r"\bsliced\b", desc):
+        return ["piece"]
+    return []
+
+
 def _has_unit_portion(food: dict, unit: str) -> bool | None:
     """
     Whether *food* has a portion that can express the recipe *unit*.
@@ -1187,6 +1201,7 @@ def _has_unit_portion(food: dict, unit: str) -> bool | None:
         PORTION_UNIT_KEYWORDS["piece"] if u in ("", "pieces") else None)
     if not keywords:
         return None
+    keywords = keywords + _extra_count_keywords(food, u)
     for p in food.get("portions", []):
         if _is_basis_portion(p):
             continue
@@ -4185,6 +4200,8 @@ def pick_best_portion(food, unit, gram_target, qty=1.0, ingredient="",
     is_slice = unit.lower() in ("slice", "slices")
     if is_unitless:
         keywords = PORTION_UNIT_KEYWORDS.get("piece", [])
+    if keywords:
+        keywords = keywords + _extra_count_keywords(food, unit)
     # A package is never one of a count: "1 small or medium single serving
     # bag" (45 g) was a graham cracker, its "medium" taken for a size
     # (27 Oct 2026). Unless the line counts packages ("1 can").
